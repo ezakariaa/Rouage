@@ -1,0 +1,237 @@
+// ---- Thème Rouage : surcharge des variables Bootstrap ----
+$primary: #0f1b2d; // bleu nuit
+$secondary: #5b6b82;
+$warning: #f5a524; // ambre (accent « rouage »)
+$light: #f5f7fb;
+$dark: #0a1220;
+
+$font-family-sans-serif: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-weight: 700;
+$border-radius: 0.6rem;
+$border-radius-lg: 1rem;
+$btn-padding-y-lg: 0.8rem;
+$btn-padding-x-lg: 1.6rem;
+$link-color: #1f4fa8;
+
+@import "bootstrap/scss/bootstrap";
+
+// ---- Styles globaux ----
+:root {
+  --rg-accent: #{$warning};
+  --rg-navy: #{$primary};
+}
+
+body {
+  color: #1d2533;
+}
+
+.text-accent {
+  color: var(--rg-accent) !important;
+}
+
+.navbar-brand .bi {
+  color: var(--rg-accent);
+  transition: transform 0.6s ease;
+}
+.navbar-brand:hover .bi {
+  transform: rotate(90deg);
+}
+
+.navbar .nav-link.active {
+  color: var(--rg-accent) !important;
+}
+
+// Header : transparent en haut de page, plein au défilement
+$header-h: 78px;
+
+.site-header {
+  padding: 1rem 0;
+  background: transparent;
+  transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+
+  &.is-solid {
+    padding: 0.6rem 0;
+    background: rgba($primary, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0.5rem 1.5rem rgba(#000, 0.15);
+  }
+}
+
+// Hero
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 0%, #1a2d4d 0%, $primary 55%, $dark 100%);
+  color: #fff;
+  padding: calc(#{$header-h} + 4rem) 0 5rem;
+
+  .lead {
+    color: rgba(#fff, 0.78);
+  }
+
+  // Grille fine en fond, estompée sur les bords
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(#fff, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(#fff, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    pointer-events: none;
+  }
+
+  // Fondu vers la section suivante
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 120px;
+    background: linear-gradient(transparent, rgba($dark, 0.6));
+    pointer-events: none;
+  }
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Halos lumineux qui « respirent » lentement
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  &::before {
+    width: 520px;
+    height: 520px;
+    top: 8%;
+    left: 50%;
+    margin-left: -260px;
+    background: rgba($warning, 0.16);
+    animation: glow-drift 14s ease-in-out infinite alternate;
+  }
+  &::after {
+    width: 600px;
+    height: 600px;
+    bottom: -20%;
+    left: 10%;
+    background: rgba(#3b82f6, 0.18);
+    animation: glow-drift 18s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes glow-drift {
+  0% {
+    transform: translate(-60px, 0) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(60px, 40px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow::before,
+  .hero-glow::after {
+    animation: none;
+  }
+}
+
+.page-header {
+  background: radial-gradient(ellipse at 70% 0%, #1a2d4d 0%, $primary 60%);
+  color: #fff;
+  padding: calc(#{$header-h} + 4rem) 0 3.5rem;
+
+  p {
+    color: rgba(#fff, 0.75);
+  }
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rg-accent);
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.8rem;
+  background: rgba($warning, 0.15);
+  color: darken($warning, 15%);
+  font-size: 1.4rem;
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgba($primary, 0.1) !important;
+  }
+}
+
+.step-number {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $secondary;
+}
+
+.cta-banner {
+  background: linear-gradient(120deg, $primary 0%, #1c3358 100%);
+  color: #fff;
+  border-radius: $border-radius-lg;
+}
+
+.service-anchor {
+  scroll-margin-top: $header-h + 12px;
+}
+
+.score-ring {
+  width: 160px;
+  height: 160px;
+}
+
+footer a {
+  color: rgba(#fff, 0.7);
+  text-decoration: none;
+  &:hover {
+    color: #fff;
+  }
+}
+
+// Champ pot de miel : invisible pour les humains
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

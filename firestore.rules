@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Les demandes (leads) et diagnostics sont écrits uniquement par les
+    // Cloud Functions (Admin SDK). Aucun accès direct depuis le navigateur.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
